@@ -1,322 +1,406 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>OrdinaryStarman To Be Read</title>
-		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-		<link href="https://fonts.googleapis.com/css?family=Playfair&#43;Display:700,900&amp;display=swap" rel="stylesheet">
-		<style type="text/css">
-			/* stylelint-disable @stylistic/selector-list-comma-newline-after */
-		.blog-header-logo {
-			font-family: "Playfair Display", Georgia, "Times New Roman", serif/*rtl:Amiri, Georgia, "Times New Roman", serif*/;
-			font-size: 3rem;
-			color: white !important;
-		}
-		.blog-header-logo:hover {
-			text-decoration: none;
-		}
-		h1, h2, h3, h4, h5, h6 {
-			font-family: "Playfair Display", Georgia, "Times New Roman", serif/*rtl:Amiri, Georgia, "Times New Roman", serif*/;
-		}
-		.blog-subheader-logo {
-			font-family: Georgia, "Times New Roman", serif/*rtl:Amiri, Georgia, "Times New Roman", serif*/;
-			font-size: 1.5rem;
-			color: white !important;
-		}
-		.blog-subheader-logo:hover {
-			text-decoration: none;
-		}
-		.flex-auto {
-			flex: 0 0 auto;
-		}
-		.h-250 {
-			height: 250px;
-		}
-		@media (min-width: 768px) {
-			.h-md-250 {
-				height: 250px;
-			}
-		}
-		/* Pagination */
-		.blog-pagination {
-			margin-bottom: 4rem;
-		}
-		/*
-		* Blog posts
-		*/
-		.blog-post {
-			margin-bottom: 4rem;
-		}
-		.blog-post-meta {
-			margin-bottom: 1.25rem;
-			color: #727272;
-		}
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrdinaryStarman To Be Read</title>
+<meta name="description" content="What I'm reading, what I've finished, and what's on the TBR list.">
+<meta name="theme-color" content="#0A0E1F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0A0E1F;
+  --text: #EAEDF7;
+  --text-soft: #B4BAD6;
+  --text-muted: #8D94B8;
+  --new: #F4C77B;      /* first reads */
+  --reread: #6FD8FF;   /* rereads */
+  --now: #FF6B4D;      /* in progress */
+  --now-text: #FF8268;
+  --line: rgba(234, 237, 247, 0.12);
+  --shelf: #4A5382;
+  --highlight: #171D3B;
+}
 
-		.table {
-			table-layout: fixed;
-		}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Goudy Bookletter 1911', Georgia, serif;
+  font-size: 20px;
+  line-height: 1.4;
+}
+h1, h2, p, ul { margin: 0; font-weight: 400; }
+ul { list-style: none; padding: 0; }
+a { color: var(--text); }
+:focus-visible { outline: 2px solid var(--reread); outline-offset: 3px; }
+[hidden] { display: none !important; }
 
-		.book-row:first-child {
-			width: 75% !important;
-		}
-		.book-row:last-child {
-			width: 25% !important;
-		}
-		.author {
-			font-style: italic;
-			color: gray;
-			display: block;
-		}
-		body {
-			background: #212529;
-			color: white;
-		}
-		.table > tbody > tr > td {
-		     vertical-align: middle;
-		}
-		.lede {
-			margin-bottom: 50px !important;
-		}
-		.table-heading-title {
-			text-align: center;
-			padding-bottom: 25px;
-			margin-bottom: 25px !important;
-		}
-		</style>
-	</head>
-	<body>
-		<div class="container">
-			<header class="lede border-bottom lh-1 py-3">
-				<div class="row flex-nowrap justify-content-between align-items-center">
-					<div class="col-12 text-center">
-						<a class="blog-header-logo text-body-emphasis text-decoration-none">My <span id="current_year"></span> Book List</a>
-					</div>
-				</div>
-				<br />
-				<div class="row flex-nowrap justify-content-between align-items-center">
-					<div class="col-12 text-center">
-						<a class="blog-subheader-logo text-body-emphasis text-decoration-none"><span id="tbr_counter"></span> books on the TBR list</a>
-					</div>
-				</div>
-			</header>
+.page { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 2.6vw, 32px); }
 
-			<div class="container-fluid">
-				<div class="row">
-					<div class="col-sm-4">
-						<h2 class="pt-4 table-heading-title border-bottom">New Reads (<span id="new_counter"></span>)</h2>
-						<table class="table table-dark">
-							<thead>
-								<tr><th>Book</th><th>Status</th></tr>
-							</thead>
-							<tbody id="new-books">
-							</tbody>
-						</table>
-					</div>
-					<div class="col-sm-4">
-						<h2 class="pt-4 table-heading-title border-bottom">Rereads (<span id="reread_counter"></span>)</h2>
-						<table class="table table-dark">
-							<thead>
-								<tr><th>Book</th><th>Status</th></tr>
-							</thead>
-							<tbody id="reread-books">
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 21px; text-decoration: none; }
+.brand::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--now); }
+.years { display: flex; flex-wrap: wrap; gap: 4px; }
+.years a {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 72px; height: 44px;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted); font-size: 22px; text-decoration: none;
+}
+.years a:hover { color: var(--text); }
+.years a[aria-current] { color: var(--text); border-bottom-color: var(--now); }
 
-							</tbody>
-						</table>
-					</div>
-					<div class="col-sm-4">
-						<h2 class="pt-4 table-heading-title border-bottom">Finished Books (<span id="finished_counter"></span>)</h2>
-						<table class="table table-dark">
-							<thead>
-								<tr><th>Book</th><th>Notes</th></tr>
-							</thead>
-							<tbody id="finished-books">
+/* Title and "Reading now" / "Up next" */
+.hero { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 32px 56px; padding: 56px 0 44px; }
+.hero-title { flex: 2 1 560px; min-width: 0; }
+h1 { font-size: clamp(54px, 7.4vw, 94px); line-height: 0.98; letter-spacing: -0.015em; text-wrap: balance; }
+.tally { margin-top: 20px; font-size: clamp(23px, 2.3vw, 29px); line-height: 1.35; color: var(--text-soft); }
+.tally span { color: var(--new); }
+.spot { flex: 1 1 280px; min-width: 0; max-width: 380px; }
+.spot h2 { margin-bottom: 10px; font-size: 20px; color: var(--new); }
+.spot.reading h2 { color: var(--now-text); }
+.spot ul { display: flex; flex-direction: column; gap: 12px; }
+.spot .title { font-size: 25px; line-height: 1.2; }
+.spot .author { font-size: 17.5px; line-height: 1.4; }
 
-							</tbody>
-						</table>
-					</div>
-				</div>
-			</div>
+/* The typeface has a single weight, so titles get a hairline stroke for body. */
+.title { display: block; line-height: 1.25; text-wrap: balance; overflow-wrap: break-word; -webkit-text-stroke: 0.4px currentColor; }
+.author { display: block; font-size: 17px; line-height: 1.25; color: var(--text-muted); }
 
+.message { padding: 40px 0 120px; font-size: 23px; color: var(--text-soft); }
 
-		</div>
+/* Shelf */
+.shelf { overflow-x: auto; overflow-y: hidden; }
+.shelf-inner { display: flex; align-items: flex-end; gap: 24px; padding-top: 26px; }
+.shelf-group { min-width: 0; }
+.spines { display: flex; align-items: flex-end; gap: 2px; height: 290px; border-bottom: 3px solid var(--shelf); }
+.spine {
+  flex: 1 1 0; min-width: 0; max-width: 38px;
+  display: flex; align-items: center; justify-content: flex-start;
+  writing-mode: vertical-rl;
+  padding-top: 12px;
+  border: 1px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0;
+  font-size: 15px; line-height: 1; white-space: nowrap; overflow: hidden; text-decoration: none;
+  -webkit-text-stroke: 0.3px currentColor;
+  transition: transform 0.18s ease;
+}
+.spine:hover { transform: translateY(-8px); }
+.spine.now { transform: translateY(-14px); border-radius: 3px; }
+.spine.now:hover { transform: translateY(-22px); }
+.shelf-label { display: flex; align-items: center; gap: 8px; min-height: 44px; white-space: nowrap; text-decoration: none; }
+.shelf-label:hover { color: var(--reread); }
+.count { color: var(--text-muted); }
 
-		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+/* Book states, shared by spines, list markers and the key */
+.new-done { background: var(--new); color: var(--bg); }
+.re-done { background: var(--reread); color: var(--bg); }
+.now { background: var(--now); color: #170A05; }
+.new-next { background: rgba(244, 199, 123, 0.24); border-color: var(--new); color: #F9DFB3; }
+.re-next { background: rgba(111, 216, 255, 0.24); border-color: var(--reread); color: #C4EEFF; }
+.new-wait { border-color: rgba(244, 199, 123, 0.55); color: var(--new); }
+.re-wait { border-color: rgba(111, 216, 255, 0.55); color: var(--reread); }
+.dnf { border: 1px dashed rgba(141, 148, 184, 0.75); color: var(--text-muted); }
 
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+.marker { flex: none; width: 9px; height: 28px; border: 1px solid transparent; border-radius: 2px 2px 0 0; }
+.marker.dnf { border: 1px dashed rgba(141, 148, 184, 0.75); }
+.marker.new-next { border-color: var(--new); }
+.marker.re-next { border-color: var(--reread); }
+.marker.new-wait { border-color: rgba(244, 199, 123, 0.55); }
+.marker.re-wait { border-color: rgba(111, 216, 255, 0.55); }
 
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-csv/1.0.40/jquery.csv.min.js" integrity="sha512-Y8iWYJDo6HiTo5xtml1g4QqHtl/PO1w+dmUpQfQSOTqKNsMhExfyPN2ncNAe9JuJUSKzwK/b6oaNPop4MXzkwg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-		<script type="text/javascript">
-			$(document).ready(function() {
-				function get_year() {
-					var $_GET = {};
-					$_GET['year'] = new Date().getFullYear();
-					if(document.location.toString().indexOf('?') !== -1) {
-					    var query = document.location
-					                   .toString()
-					                   // get the query string
-					                   .replace(/^.*?\?/, '')
-					                   // and remove any existing hash string (thanks, @vrijdenker)
-					                   .replace(/#.*$/, '')
-					                   .split('&');
+.key { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 14px; font-size: 17px; color: var(--text-soft); }
+.key li { display: flex; align-items: center; gap: 9px; }
 
-					    for(var i=0, l=query.length; i<l; i++) {
-					       var aux = decodeURIComponent(query[i]).split('=');
-					       $_GET[aux[0]] = aux[1];
-					    }
-					}
+/* Lists */
+.lists { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 64px 56px; padding: 80px 0 88px; }
+.col { min-width: 0; display: flex; flex-direction: column; gap: 64px; }
+.col-wide { flex: 2 1 560px; }
+.col-side { flex: 1 1 300px; }
+.lists section { scroll-margin-top: 24px; }
+.lists h2 { margin-bottom: 18px; font-size: 38px; line-height: 1.1; letter-spacing: -0.005em; }
+.col-wide ul { columns: 2 270px; column-gap: 40px; }
+.row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+  scroll-margin: 40vh 0;
+}
+.row:target { background: var(--highlight); }
+.row.is-dnf .title { color: #A9B0CE; }
+.book { flex: 1 1 auto; min-width: 0; }
+.note { flex: 0 1 auto; max-width: 120px; text-align: right; font-size: 17px; line-height: 1.3; }
+.note.gold, .note.cyan, .note.coral { flex: none; }
+.note.gold { color: var(--new); }
+.note.cyan { color: var(--reread); }
+.note.coral { color: var(--now-text); }
+.note.grey { color: var(--text-muted); }
+.note a { display: block; padding: 4px 0; text-underline-offset: 3px; }
+.note a:hover { color: var(--reread); }
 
-					return $_GET['year'];
-				}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .spine { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="https://ordinarystarman.com/">ordinarystarman</a>
+    <nav class="years" id="years" aria-label="Reading year"></nav>
+  </header>
 
-				$("#current_year").text(get_year());
+  <main>
+    <div class="hero">
+      <div class="hero-title">
+        <h1>My <span id="current-year"></span> Book List</h1>
+        <p class="tally" id="tally" hidden><span id="tbr-count"></span> <span id="tbr-noun" style="color: inherit"></span> on the TBR list</p>
+      </div>
+      <section class="spot" id="spot" aria-labelledby="spot-heading" hidden>
+        <h2 id="spot-heading"></h2>
+        <ul id="spot-list"></ul>
+      </section>
+    </div>
 
-				function sortTable(n, tableName) {
-				  var table, rows, switching, i, x, y, shouldSwitch, dir, switchcount = 0;
-					  table = document.getElementById(tableName);
-					  switching = true;
-					  // Set the sorting direction to ascending:
-					  dir = "asc";
-					  /* Make a loop that will continue until
-					  no switching has been done: */
-					  while (switching) {
-					    // Start by saying: no switching is done:
-					    switching = false;
-					    rows = table.rows;
-					    /* Loop through all table rows (except the
-					    first, which contains table headers): */
-					    for (i = 0; i < (rows.length - 1); i++) {
-					      // Start by saying there should be no switching:
-					      shouldSwitch = false;
-					      /* Get the two elements you want to compare,
-					      one from current row and one from the next: */
-					      x = rows[i].getElementsByTagName("TD")[n];
-					      y = rows[i + 1].getElementsByTagName("TD")[n];
-					      /* Check if the two rows should switch place,
-					      based on the direction, asc or desc: */
-					      if (dir == "asc") {
-					        if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
-					          // If so, mark as a switch and break the loop:
-					          shouldSwitch = true;
-					          break;
-					        }
-					      } else if (dir == "desc") {
-					        if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
-					          // If so, mark as a switch and break the loop:
-					          shouldSwitch = true;
-					          break;
-					        }
-					      }
-					    }
-					    if (shouldSwitch) {
-					      /* If a switch has been marked, make the switch
-					      and mark that a switch has been done: */
-					      rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
-					      switching = true;
-					      // Each time a switch is done, increase this count by 1:
-					      switchcount ++;
-					    } else {
-					      /* If no switching has been done AND the direction is "asc",
-					      set the direction to "desc" and run the while loop again. */
-					      if (switchcount == 0 && dir == "asc") {
-					        dir = "desc";
-					        switching = true;
-					      }
-					    }
-					  }
-					}
+    <p class="message" id="message" role="status">Loading books.csv…</p>
+    <noscript><p class="message">This page needs JavaScript to read the list. You can also open <a href="books.csv">books.csv</a> directly.</p></noscript>
 
-				$.ajax({
-				    url: "books.csv",
-				    async: true,
-				    success: function (csvd) {
-				        data = $.csv.toArrays(csvd);
-				    },
-				    dataType: "text",
-				    complete: function () {
-				    	current_year = get_year();
-				    	tbr_counter = 0;
-				    	reread_counter = 0;
-				    	finished_counter = 0;
-				        for (var i = 1; i <= data.length - 1; i++) {
-				        	read_year = data[i][0];
-				        	isNewTag = data[i][1];
-				        	bookTitle = data[i][2];
-				        	bookAuthor = data[i][3];
-				        	status = data[i][4];
-				        	review = data[i][5];
+    <div id="content" hidden>
+      <div class="shelf"><div class="shelf-inner" id="shelf"></div></div>
+      <ul class="key" id="key" aria-label="Key"></ul>
 
-				        	if (read_year.toString() !== current_year.toString()) {
-				        		continue;
-				        	}
+      <div class="lists">
+        <div class="col col-wide" id="col-wide">
+          <section id="new-reads" aria-labelledby="h-new"><h2 id="h-new">New reads <span class="count"></span></h2><ul></ul></section>
+          <section id="dnf" aria-labelledby="h-dnf"><h2 id="h-dnf">DNF <span class="count"></span></h2><ul></ul></section>
+        </div>
+        <div class="col col-side" id="col-side">
+          <section id="finished" aria-labelledby="h-fin"><h2 id="h-fin">Finished books <span class="count"></span></h2><ul></ul></section>
+          <section id="rereads" aria-labelledby="h-re"><h2 id="h-re">Rereads <span class="count"></span></h2><ul></ul></section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
 
-				        	if (isNewTag == "new") {
-				        		table = $("#new-books");
-				        		if (status != "finished") {
-					        		tbr_counter += 1; // we assume rereads don't go on the TBR (they're lowest priority for me anyways)
-					        	}
-				        	} else {
-				        		table = $("#reread-books");
-				        		if (status != "finished") {
-					        		reread_counter += 1;
-					        	}
-				        	}
+<script>
+/*
+ * Reads books.csv from the same folder as this page. Columns, in order:
+ *   Reading Year, New|Reread, Book Title, Author, Status, Link to Skeet
+ *
+ * Status is one of:
+ *   (blank)      waiting to be read
+ *   next         tagged "Next"; shown as "Up next" when nothing is in progress
+ *   inprogress   shown as "Reading now"
+ *   finished     moves to Finished books (with a "Thoughts" link if there is one)
+ *   DNF...       anything starting with DNF; listed, but never counted as TBR
+ */
+(() => {
+  'use strict';
 
-				        	firstNote = "";
+  const CSV_URL = 'books.csv';
+  const $ = (id) => document.getElementById(id);
+  let books = [];
 
-				        	weight_term = '';
+  // ---------- Reading the CSV ----------
 
-				        	if (status == "finished") {
-				        		className = "";
-				        		note = "Finished";
-				        		finished_counter += 1;
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], cell = '', quoted = false;
+    text = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (c === '"') quoted = false;
+        else cell += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
 
-				        		table = $("#finished-books");
+  function toBook(row, index) {
+    const [year = '', kind = '', title = '', author = '', status = '', link = ''] = row.map((v) => v.trim());
+    const isNew = kind.toLowerCase() === 'new';
+    const prefix = isNew ? 'new' : 're';
+    const tone = isNew ? 'gold' : 'cyan';
+    const book = { id: 'book-' + index, year, title, author, isNew, link: '' };
 
-				        		if (isNewTag == "new") {
-				        			firstNote = "First Read";
-				        		} else {
-				        			firstNote = "Reread";
-				        		}
+    switch (status.toLowerCase()) {
+      case 'finished':
+        return { ...book, state: 'finished', cls: prefix + '-done', note: isNew ? 'First read' : 'Reread', tone, rank: 0,
+          link: /^https?:\/\//i.test(link) ? link : '' };
+      case 'inprogress':
+        return { ...book, state: 'reading', cls: 'now', note: 'In progress', tone: 'coral', rank: 0 };
+      case 'next':
+        return { ...book, state: 'next', cls: prefix + '-next', note: 'Next', tone, rank: 1 };
+    }
+    if (/^dnf/i.test(status)) return { ...book, state: 'dnf', cls: 'dnf', note: status, tone: 'grey', rank: 0 };
+    return { ...book, state: 'waiting', cls: prefix + '-wait', note: status, tone, rank: 2 };
+  }
 
-				        		if (review != "") {
-				        			reviewLink = "<br /><a class=\"link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover\" href=\"" + review + "\">Thoughts</a>";
-				        		} else {
-				        			reviewLink = "";
-				        		}
+  // In progress first, then next, then everything else; A to Z within each.
+  const byRankThenTitle = (a, b) => a.rank - b.rank
+    || a.title.toLowerCase().localeCompare(b.title.toLowerCase());
 
-				        		note = note + " &middot; " + firstNote + reviewLink;
+  // ---------- Building the page ----------
 
-				        	} else if (status == "inprogress") {
-				        		className = "table-success";
-				        		note = "In Progress";
-				        		weight_term = '0_0';
-				        	} else if (status == "next") {
-				        		className = "table-info";
-				        		note = "Next";
-				        	} else if (status == "") {
-				        		className = "";
-				        		note = "";
-				        	} else {
-				        		className = "";
-				        		note = status;
-				        	}
+  function el(tag, props = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [name, value] of Object.entries(props)) node.setAttribute(name, value);
+    node.append(...children);
+    return node;
+  }
+  const marker = (cls) => el('span', { class: 'marker ' + cls, 'aria-hidden': 'true' });
+  const names = (b) => [el('span', { class: 'title' }, b.title), el('span', { class: 'author' }, b.author)];
 
-				        	weight = "<p style='display:none;'>" + weight_term + "</p>";
+  function listRow(b) {
+    const row = el('li', { class: 'row' + (b.state === 'dnf' ? ' is-dnf' : ''), id: b.id },
+      marker(b.cls), el('div', { class: 'book' }, ...names(b)));
+    if (b.note) {
+      const note = el('div', { class: 'note ' + b.tone }, b.note);
+      if (b.link) note.append(el('a', { href: b.link, 'aria-label': 'Thoughts on ' + b.title }, 'Thoughts'));
+      row.append(note);
+    }
+    return row;
+  }
 
-				        	table.append("<tr class=\"book-row " + className + "\"><td>" + weight + bookTitle + "<span class=\"author\">" + bookAuthor + "</span></td><td class=\"fw-bold\">" + note + "</td></tr>");
-				        }
+  function fillSection(id, list) {
+    const section = $(id);
+    section.hidden = !list.length;
+    section.querySelector('.count').textContent = list.length;
+    section.querySelector('ul').replaceChildren(...list.map(listRow));
+  }
 
-				        $("#tbr_counter").text(tbr_counter.toString());
-				        $("#new_counter").text(tbr_counter.toString());
-				        $("#reread_counter").text(reread_counter.toString());
-				        $("#finished_counter").text(finished_counter.toString());
-				        sortTable(0, 'new-books');
-				        sortTable(0, 'reread-books');
-				        sortTable(0, 'finished-books');
-				    }
-				});
-			});
-		</script>
-	</body>
+  function shelfGroup(name, target, list) {
+    // The spines repeat the lists below, so they are a mouse/touch shortcut only.
+    const spines = el('div', { class: 'spines', 'aria-hidden': 'true' }, ...list.map((b) => {
+      const spine = el('a', { class: 'spine ' + b.cls, href: '#' + b.id, tabindex: '-1', title: b.title + ', ' + b.author }, b.title);
+      spine.style.height = Math.min(282, Math.max(128, 34 + b.title.length * 7.2)) + 'px';
+      return spine;
+    }));
+    const group = el('div', { class: 'shelf-group' }, spines,
+      el('a', { class: 'shelf-label', href: '#' + target }, name + ' ', el('span', { class: 'count' }, String(list.length))));
+    group.style.flex = `${list.length} 0 ${Math.max(90, list.length * 18)}px`;
+    return group;
+  }
+
+  function availableYears() {
+    return [...new Set(books.map((b) => b.year))].sort();
+  }
+
+  // ?year=2025 wins, then this calendar year, then the newest year in the CSV.
+  function chosenYear() {
+    const years = availableYears();
+    const asked = new URLSearchParams(location.search).get('year');
+    const current = String(new Date().getFullYear());
+    return [asked, current].find((y) => years.includes(y)) || years[years.length - 1] || current;
+  }
+
+  function render() {
+    const year = chosenYear();
+    const mine = books.filter((b) => b.year === year);
+    const pick = (test) => mine.filter(test).sort(byRankThenTitle);
+    const open = (b) => b.state !== 'finished' && b.state !== 'dnf';
+
+    const finished = pick((b) => b.state === 'finished');
+    const dnf = pick((b) => b.state === 'dnf');
+    const tbr = pick((b) => open(b) && b.isNew);
+    const rereads = pick((b) => open(b) && !b.isNew);
+    const reading = mine.filter((b) => b.state === 'reading');
+    const next = mine.filter((b) => b.state === 'next');
+
+    $('years').replaceChildren(...availableYears().map((y) => {
+      const link = el('a', { href: '?year=' + encodeURIComponent(y) }, y);
+      if (y === year) link.setAttribute('aria-current', 'page');
+      return link;
+    }));
+
+    $('current-year').textContent = year;
+    $('tbr-count').textContent = tbr.length;
+    $('tbr-noun').textContent = tbr.length === 1 ? 'book' : 'books';
+    $('tally').hidden = false;
+
+    const spot = reading.length ? reading : next;
+    $('spot').hidden = !spot.length;
+    $('spot').classList.toggle('reading', reading.length > 0);
+    $('spot-heading').textContent = reading.length ? 'Reading now' : 'Up next';
+    $('spot-list').replaceChildren(...spot.map((b) => el('li', {}, ...names(b))));
+
+    $('shelf').replaceChildren(...[
+      ['Finished', 'finished', finished], ['New reads', 'new-reads', tbr],
+      ['Rereads', 'rereads', rereads], ['DNF', 'dnf', dnf],
+    ].filter(([, , list]) => list.length).map((group) => shelfGroup(...group)));
+
+    $('key').replaceChildren(...[
+      ['new-done', 'First read, finished', true], ['re-done', 'Reread, finished', true],
+      ['now', 'In progress', reading.length], ['new-next', 'Next', next.length],
+      ['new-wait', 'To read', true], ['re-wait', 'To reread', true], ['dnf', 'DNF', dnf.length],
+    ].filter(([, , show]) => show).map(([cls, label]) => el('li', {}, marker(cls), label)));
+
+    fillSection('new-reads', tbr);
+    fillSection('finished', finished);
+    fillSection('rereads', rereads);
+    fillSection('dnf', dnf);
+
+    // Rereads sit under whichever column is shorter that year.
+    if (finished.length > (tbr.length + dnf.length) / 2) $('col-wide').insertBefore($('rereads'), $('dnf'));
+    else $('col-side').append($('rereads'));
+  }
+
+  // ---------- Switching years without reloading ----------
+
+  $('years').addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link.hasAttribute('aria-current')) return;
+    history.pushState(null, '', link.getAttribute('href'));
+    render();
+    $('years').querySelector('[aria-current]').focus({ preventScroll: true });
+  });
+
+  // Back and Forward. Jumping to a book also fires this, so only redraw if the year changed.
+  addEventListener('popstate', () => {
+    if (books.length && $('current-year').textContent !== chosenYear()) render();
+  });
+
+  // ---------- Start ----------
+
+  $('current-year').textContent = new Date().getFullYear();
+
+  // "no-cache" checks for a newer books.csv on every visit, so edits show up straight away.
+  fetch(CSV_URL, { cache: 'no-cache' })
+    .then((response) => {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.text();
+    })
+    .then((text) => {
+      books = parseCSV(text).slice(1).map(toBook).filter((b) => b.year && b.title);
+      if (!books.length) throw new Error('no books found in the file');
+      render();
+      $('message').hidden = true;
+      $('content').hidden = false;
+      // The rows didn't exist when the browser first looked for a #book-12 style link.
+      if (/^#[\w-]+$/.test(location.hash)) location.replace(location.hash);
+    })
+    .catch((error) => {
+      console.error('books.csv:', error);
+      $('message').textContent = 'books.csv didn’t load. Refresh the page to try again.';
+    });
+})();
+</script>
+</body>
 </html>
